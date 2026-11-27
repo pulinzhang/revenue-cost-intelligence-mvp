@@ -3,13 +3,24 @@
   return v && v.length > 0 ? v : undefined;
 }
 
+// Getters, not eager fields. On Cloudflare, Worker bindings are copied onto
+// process.env at the start of a request, after modules have already loaded.
 export const env = {
-  appName: process.env.NEXT_PUBLIC_APP_NAME ?? "Revenue & Cost Intelligence",
-  authTrustHost: (process.env.AUTH_TRUST_HOST ?? "false") === "true",
-
-  azureAdClientId: optional("AZURE_AD_CLIENT_ID"),
-  azureAdClientSecret: optional("AZURE_AD_CLIENT_SECRET"),
-  azureAdTenantId: optional("AZURE_AD_TENANT_ID"),
+  get appName() {
+    return process.env.NEXT_PUBLIC_APP_NAME || "Revenue & Cost Intelligence";
+  },
+  get authTrustHost() {
+    return (process.env.AUTH_TRUST_HOST ?? "false") === "true";
+  },
+  get azureAdClientId() {
+    return optional("AZURE_AD_CLIENT_ID");
+  },
+  get azureAdClientSecret() {
+    return optional("AZURE_AD_CLIENT_SECRET");
+  },
+  get azureAdTenantId() {
+    return optional("AZURE_AD_TENANT_ID");
+  },
 };
 
 export function requiredEnv(name: string): string {
