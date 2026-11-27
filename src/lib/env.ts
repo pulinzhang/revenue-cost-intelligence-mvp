@@ -21,6 +21,9 @@ export const env = {
   get azureAdTenantId() {
     return optional("AZURE_AD_TENANT_ID");
   },
+  get authSecret() {
+    return optional("AUTH_SECRET") || optional("NEXTAUTH_SECRET");
+  },
 };
 
 export function requiredEnv(name: string): string {

@@ -37,7 +37,7 @@ export function getAuthOptions(): NextAuthOptions {
   const tenantId = env.azureAdTenantId;
 
   return {
-    secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
+    secret: env.authSecret,
     session: { strategy: "jwt" },
     pages: { signIn: "/login" },
     providers: [
@@ -47,9 +47,9 @@ export function getAuthOptions(): NextAuthOptions {
               clientId,
               clientSecret,
               tenantId,
-              authorization: {
-                params: { scope: "openid profile email User.Read", prompt: "none" },
-              },
+            authorization: {
+              params: { scope: "openid profile email User.Read" },
+            },
             }),
           ]
         : []),
