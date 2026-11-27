@@ -1,0 +1,11 @@
+NEXTJS_ENV=development
+
+# Copy to .dev.vars for local Workers preview (`npm run preview`).
+# Production values are set with `npx wrangler secret put`, not in this file.
+# DATABASE_URL=
+# AUTH_SECRET=
+# AUTH_TRUST_HOST=true
+# NEXTAUTH_URL=http://localhost:8787
+# AZURE_AD_CLIENT_ID=
+# AZURE_AD_CLIENT_SECRET=
+# AZURE_AD_TENANT_ID=

@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NULL,
   provider TEXT NOT NULL CHECK (provider IN ('azure', 'local')),
   role TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  name TEXT NULL
 );
 
 -- Manual entries (data entry module)
