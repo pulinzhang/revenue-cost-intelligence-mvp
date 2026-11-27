@@ -1,8 +1,42 @@
-import { Pool, type QueryResultRow } from "pg";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { Client, Pool, type QueryResult, type QueryResultRow } from "pg";
 import { requiredEnv } from "@/lib/env";
 
 declare global {
   var __pgPool: Pool | undefined;
+  interface CloudflareEnv {
+    HYPERDRIVE?: {
+      connectionString: string;
+    };
+  }
+}
+
+function isCloudflareWorker() {
+  return typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers";
+}
+
+function hyperdriveConnectionString() {
+  const { env } = getCloudflareContext();
+  const connectionString = env.HYPERDRIVE?.connectionString;
+  return connectionString && connectionString.length > 0 ? connectionString : undefined;
+}
+
+async function queryWithHyperdrive<T extends QueryResultRow>(
+  connectionString: string,
+  text: string,
+  params?: unknown[],
+): Promise<QueryResult<T>> {
+  // A Worker cannot reuse a socket from a previous request. Hyperdrive already pools.
+  const client = new Client({
+    connectionString,
+    connectionTimeoutMillis: 10_000,
+  });
+  await client.connect();
+  try {
+    return await client.query<T>(text, params);
+  } finally {
+    await client.end().catch(() => undefined);
+  }
 }
 
 function makePool() {
@@ -47,5 +81,10 @@ export async function query<T extends QueryResultRow = QueryResultRow>(
   text: string,
   params?: unknown[],
 ) {
+  if (isCloudflareWorker()) {
+    const connectionString = hyperdriveConnectionString();
+    if (!connectionString) throw new Error("Missing Hyperdrive binding HYPERDRIVE");
+    return queryWithHyperdrive<T>(connectionString, text, params);
+  }
   return getPool().query<T>(text, params);
 }

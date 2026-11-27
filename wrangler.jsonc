@@ -14,6 +14,15 @@
       "service": "revenue-cost-intelligence-mvp"
     }
   ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "9de2fdfb61474dbe93db0e1ba21b5ea8",
+      // Used only by local `next dev`, so Wrangler can start without a remote session.
+      // Production connects through the Hyperdrive id above.
+      "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
+    }
+  ],
   "vars": {
     "AUTH_TRUST_HOST": "true",
     "NEXTAUTH_URL": "https://revenue-cost-intelligence-mvp.zhangpulin2011.workers.dev",
