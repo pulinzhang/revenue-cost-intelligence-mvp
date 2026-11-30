@@ -22,5 +22,12 @@
       // Production connects through the Hyperdrive id above.
       "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:5432/postgres"
     }
-  ]
+  ],
+  "vars": {
+    "AUTH_TRUST_HOST": "true",
+    "NEXTAUTH_URL": "https://revenue-cost-intelligence-mvp.zhangpulin2011.workers.dev",
+    "NEXT_PUBLIC_APP_NAME": "Revenue & Cost Intelligence",
+    "AZURE_AD_CLIENT_ID": "3f697e5b-234f-4f76-8d23-4934cdc84ac0",
+    "AZURE_AD_TENANT_ID": "94520b98-d7f2-4c97-8668-a182de4d1df5"
+  }
 }
